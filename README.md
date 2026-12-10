@@ -1,100 +1,74 @@
-Project 01: Windows Authentication Monitoring and Investigation with Wazuh
-Project Overview
+# Project 01: Windows Authentication Monitoring and Investigation with Wazuh
+
+## 1. Project Overview
 
 This project demonstrates hands-on Security Operations Center (SOC) investigation skills using Wazuh, Windows Security Event Logs, Sysmon, and Kali Linux.
+
 The objective was to generate controlled authentication activity, monitor Windows security events, correlate logon and logoff sessions, and examine process-creation telemetry.
 
-Lab Architecture 
+## 2. Lab Architecture
 
-Component	Role	                        IP Address
-Windows 10	Monitored endpoint	        192.168.56.101
-Kali Linux	Authentication test machine	192.168.56.102
-Ubuntu Server	Wazuh manager	                192.168.56.10
-pfSense	        Lab network gateway              192.168.56.1
+| Component | Role | IP Address |
+|---|---|---|
+| Windows 10 | Monitored endpoint | 192.168.56.101 |
+| Kali Linux | Authentication test machine | 192.168.56.102 |
+| Ubuntu Server | Wazuh manager | 192.168.56.10 |
+| pfSense | Lab network gateway | 192.168.56.1 |
 
-Tools and Technologies
-Wazuh SIEM
+## 3. Tools and Technologies
 
-Windows Security Event Logging
+- Wazuh SIEM
+- Windows Security Event Logging
+- Sysmon
+- Kali Linux
+- SMB authentication
+- NTLM
+- VirtualBox
 
-Sysmon
+## 4. Investigation Scenarios
 
-Kali Linux
+### 4.1 Failed Authentication
 
-SMB authentication
+- Generated a controlled failed SMB login.
+- Investigated Windows Event ID 4625.
+- Identified the source IP and workstation.
+- Validated Wazuh alert generation.
 
-NTLM
+### 4.2 Successful Authentication
 
-VirtualBox
+- Generated a successful SMB authentication.
+- Investigated Windows Event ID 4624.
+- Examined network logon activity.
+- Validated authentication visibility in Wazuh.
 
-Investigation Scenarios
+### 4.3 Session Correlation
 
-1. Failed Authentication
-Generated a controlled failed SMB login and investigated Windows Event ID 4625.
+- Investigated Windows Event ID 4634.
+- Correlated successful logon and logoff events.
+- Used matching Logon IDs to establish session relationships.
 
-Identified the source IP and workstation.
+### 4.4 Process-Creation Monitoring
 
-Examined Logon Type 3.
+- Investigated Windows Event ID 4688.
+- Examined process names and executable paths.
+- Reviewed parent-child process relationships.
+- Examined the security context and command-line information.
+- Validated Wazuh process-creation event collection.
 
-Reviewed authentication failure status and substatus.
+## 5. Key Skills Demonstrated
 
-Verified Wazuh detection using Rule ID 60122.
+- Windows authentication analysis
+- Security event investigation
+- SIEM alert monitoring
+- Logon session correlation
+- Windows process-creation analysis
+- Basic endpoint investigation
+- Security event interpretation
 
-2. Successful Authentication
-Generated a successful SMB login and investigated Windows Event ID 4624.
+## 6. Conclusion
 
-Identified the authenticated account.
+This project demonstrated practical Windows security monitoring and investigation using Wazuh.
 
-Verified the source IP.
+The controlled exercises validated the collection of failed and successful authentication events, logon session correlation, and process-creation telemetry.
 
-Examined network authentication details.
-
-Confirmed Wazuh event collection.
-
-3. Session Correlation
-Correlated Windows Event IDs 4624 and 4634 using Logon ID 0x778B03.
-
-This demonstrated how analysts can associate successful authentication with the corresponding session termination event.
-
-4. Process-Creation Monitoring
-Investigated Windows Event ID 4688 and Wazuh Rule ID 67027.
-
-Examined:
-
-New process name and executable path.
-
-Parent process.
-
-Creator account and security context.
-
-Command-line information.
-
-Key Skills Demonstrated
-
-Windows authentication event analysis.
-
-Failed and successful logon investigation.
-
-Network logon identification.
-
-Windows event correlation.
-
-Wazuh SIEM monitoring.
-
-Process ancestry analysis.
-
-Basic security event triage.
-
-Evidence collection and technical documentation.
-
-Evidence
-See the screenshots/ directory for Windows event logs, Kali test activity, and Wazuh event records.
-
-See investigations/ for the detailed investigation report.
-
-Investigation Report
-Windows Authentication Investigation Report
-
-Important Note
-All authentication tests were conducted in an isolated home lab using controlled test accounts and authorized systems. No real-world compromise was attempted or established.
-
+No actual compromise was established during this controlled investigation.
