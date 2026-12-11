@@ -70,7 +70,12 @@ Wazuh received the corresponding Event ID 4688 record from the Windows endpoint.
 **Investigation assessment:**
 
 The event documents process creation under the LOCAL SYSTEM security context. The observed parent-child relationship and executable path provide useful investigative context. This event alone does not establish malicious activity or prove the process is harmless.
+### Process Creation Evidence
 
+- [Windows Event 4688 — Record ID 21206](09-windows-process-creation-4688.png)
+- [Wazuh Event 4688 — Process Details](12-wazuh-process-creation-4688.png)
+- [Wazuh Event 4688 — Additional Fields](12a-wazuh-process-creation-4688-02.png)
+  
 ## 5. Key Skills Demonstrated
 
 - Windows authentication analysis
