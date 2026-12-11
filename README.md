@@ -47,13 +47,29 @@ The objective was to generate controlled authentication activity, monitor Window
 - Correlated successful logon and logoff events.
 - Used matching Logon IDs to establish session relationships.
 
-### 4.4 Process-Creation Monitoring
+### 4.4 Process Creation Monitoring — Event ID 4688
 
-- Investigated Windows Event ID 4688.
-- Examined process names and executable paths.
-- Reviewed parent-child process relationships.
-- Examined the security context and command-line information.
-- Validated Wazuh process-creation event collection.
+Windows Security Event ID 4688 records process creation activity.
+
+**Observed event:**
+- Event Record ID: `21206`
+- Timestamp: December 7, 2026, 11:52:01 PM
+- Endpoint: `SOC-WINDOW10`
+- New process: `C:\Windows\System32\taskhostw.exe`
+- Parent process: `C:\Windows\System32\svchost.exe`
+- Process ID: `0x2b40`
+- Creator process ID: `0x4ac`
+- Creator account: `SOC-WINDOW10$`
+- Security context: `LOCAL SYSTEM` (`S-1-5-18`)
+- Mandatory integrity level: System (`S-1-16-16384`)
+
+**Wazuh validation:**
+
+Wazuh received the corresponding Event ID 4688 record from the Windows endpoint. The Windows event and Wazuh event share Record ID `21206` and matching process details.
+
+**Investigation assessment:**
+
+The event documents process creation under the LOCAL SYSTEM security context. The observed parent-child relationship and executable path provide useful investigative context. This event alone does not establish malicious activity or prove the process is harmless.
 
 ## 5. Key Skills Demonstrated
 
